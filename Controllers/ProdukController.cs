@@ -137,6 +137,16 @@ public class ProdukController : ControllerBase
         });
     }
 
+    [Authorize(Roles = "Admin")]
+    [HttpPatch("{id:int}/kurangi-stok")]
+    public async Task<IActionResult> KurangiStok(
+        int id,
+        KurangiStokDto dto)
+    {
+        var result = await _produkService.KurangiStokAsync(id, dto);
+
+        return Ok(result);
+    }
 
     [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}/kategori")]

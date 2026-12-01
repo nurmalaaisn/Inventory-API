@@ -49,7 +49,8 @@ public class ProdukService : IProdukService
             Id = p.Id,
             NamaProduk = p.NamaProduk,
             Harga = p.Harga,
-            Stok = p.Stok
+            Stok = p.Stok,
+            GudangId = p.GudangId
         }).ToList();
 
         return new PaginationResponseDto<ProdukResponseDto>
@@ -162,6 +163,44 @@ public class ProdukService : IProdukService
     }
 
 
+    public async Task<KurangiStokResponseDto> KurangiStokAsync(
+        int id,
+        KurangiStokDto dto)
+    {
+        var produk = await _produkRepository.GetByIdAsync(id);
+
+        if (produk == null)
+            throw new NotFoundException("Produk tidak ditemukan.");
+
+        if (dto.Jumlah <= 0)
+            throw new BadRequestException(
+                "Jumlah barang keluar harus lebih dari 0."
+            );
+
+        if (produk.Stok < dto.Jumlah)
+            throw new BadRequestException(
+                "Stok produk tidak mencukupi."
+            );
+
+        var stokSebelum = produk.Stok;
+
+        produk.Stok -= dto.Jumlah;
+
+        _produkRepository.Update(produk);
+        await _produkRepository.SaveChangesAsync();
+
+        return new KurangiStokResponseDto
+        {
+            Id = produk.Id,
+            NamaProduk = produk.NamaProduk,
+            StokSebelum = stokSebelum,
+            JumlahKeluar = dto.Jumlah,
+            StokSesudah = produk.Stok,
+            Message = "Stok berhasil dikurangi."
+        };
+    }
+
+
     public async Task DeleteAsync(int id)
     {
         var produk = await _produkRepository.GetByIdAsync(id);
@@ -182,7 +221,8 @@ public class ProdukService : IProdukService
             Id = produk.Id,
             NamaProduk = produk.NamaProduk,
             Harga = produk.Harga,
-            Stok = produk.Stok
+            Stok = produk.Stok,
+            GudangId = produk.GudangId
         };
     }
     public async Task AssignKategoriAsync(

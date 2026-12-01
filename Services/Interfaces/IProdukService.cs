@@ -18,6 +18,10 @@ public interface IProdukService
     Task<ProdukResponseDto> GetByIdAsync(int id);
     Task<ProdukResponseDto> CreateAsync(CreateProdukDto dto);
     Task UpdateAsync(int id, UpdateProdukDto dto);
+    Task<KurangiStokResponseDto> KurangiStokAsync(
+    int id,
+    KurangiStokDto dto
+);
     Task DeleteAsync(int id);
     Task AssignKategoriAsync(int produkId, AssignKategoriDto dto);
     Task<ProdukKategoriResponseDto> GetByIdWithCategoriesAsync(int id);
