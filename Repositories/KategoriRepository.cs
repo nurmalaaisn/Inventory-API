@@ -1,10 +1,10 @@
 
 using Microsoft.EntityFrameworkCore;
-using TodoApi.Data;
-using TodoApi.Models;
-using TodoApi.Repositories.Interfaces;
+using InventoryApi.Data;
+using InventoryApi.Models;
+using InventoryApi.Repositories.Interfaces;
 
-namespace TodoApi.Repositories;
+namespace InventoryApi.Repositories;
 
 public class KategoriRepository : IKategoriRepository
 {

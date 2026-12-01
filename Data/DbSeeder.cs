@@ -1,9 +1,9 @@
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using TodoApi.Models;
+using InventoryApi.Models;
 
-namespace TodoApi.Data;
+namespace InventoryApi.Data;
 
 public static class DbSeeder
 {

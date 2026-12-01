@@ -1,11 +1,11 @@
 
-using TodoApi.DTOs;
-using TodoApi.Exceptions;
-using TodoApi.Models;
-using TodoApi.Repositories.Interfaces;
-using TodoApi.Services.Interfaces;
+using InventoryApi.DTOs;
+using InventoryApi.Exceptions;
+using InventoryApi.Models;
+using InventoryApi.Repositories.Interfaces;
+using InventoryApi.Services.Interfaces;
 
-namespace TodoApi.Services;
+namespace InventoryApi.Services;
 
 public class KategoriService : IKategoriService
 {

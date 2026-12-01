@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Identity;
-using TodoApi.DTOs;
-using TodoApi.Models;
-using TodoApi.Repositories.Interfaces;
-using TodoApi.Services.Interfaces;
-using TodoApi.Exceptions;
+using InventoryApi.DTOs;
+using InventoryApi.Models;
+using InventoryApi.Repositories.Interfaces;
+using InventoryApi.Services.Interfaces;
+using InventoryApi.Exceptions;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace TodoApi.Services;
+namespace InventoryApi.Services;
 
 public class AuthService : IAuthService
 {

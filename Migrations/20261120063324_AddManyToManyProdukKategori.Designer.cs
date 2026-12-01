@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using TodoApi.Data;
+using InventoryApi.Data;
 
 #nullable disable
 
-namespace TodoApi.Migrations
+namespace InventoryApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261120063324_AddManyToManyProdukKategori")]
@@ -39,7 +39,7 @@ namespace TodoApi.Migrations
                     b.ToTable("ProdukKategori", (string)null);
                 });
 
-            modelBuilder.Entity("TodoApi.Models.Gudang", b =>
+            modelBuilder.Entity("InventoryApi.Models.Gudang", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -62,7 +62,7 @@ namespace TodoApi.Migrations
                     b.ToTable("Gudang");
                 });
 
-            modelBuilder.Entity("TodoApi.Models.Kategori", b =>
+            modelBuilder.Entity("InventoryApi.Models.Kategori", b =>
                 {
                     b.Property<int>("id")
                         .ValueGeneratedOnAdd()
@@ -80,7 +80,7 @@ namespace TodoApi.Migrations
                     b.ToTable("Kategoris");
                 });
 
-            modelBuilder.Entity("TodoApi.Models.Produk", b =>
+            modelBuilder.Entity("InventoryApi.Models.Produk", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -119,22 +119,22 @@ namespace TodoApi.Migrations
 
             modelBuilder.Entity("KategoriProduk", b =>
                 {
-                    b.HasOne("TodoApi.Models.Kategori", null)
+                    b.HasOne("InventoryApi.Models.Kategori", null)
                         .WithMany()
                         .HasForeignKey("Kategorisid")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TodoApi.Models.Produk", null)
+                    b.HasOne("InventoryApi.Models.Produk", null)
                         .WithMany()
                         .HasForeignKey("ProduksId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TodoApi.Models.Produk", b =>
+            modelBuilder.Entity("InventoryApi.Models.Produk", b =>
                 {
-                    b.HasOne("TodoApi.Models.Gudang", "Gudang")
+                    b.HasOne("InventoryApi.Models.Gudang", "Gudang")
                         .WithMany("Produks")
                         .HasForeignKey("GudangId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -143,7 +143,7 @@ namespace TodoApi.Migrations
                     b.Navigation("Gudang");
                 });
 
-            modelBuilder.Entity("TodoApi.Models.Gudang", b =>
+            modelBuilder.Entity("InventoryApi.Models.Gudang", b =>
                 {
                     b.Navigation("Produks");
                 });

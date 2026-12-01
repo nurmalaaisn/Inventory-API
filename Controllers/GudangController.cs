@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TodoApi.DTOs;
-using TodoApi.Services.Interfaces;
+using InventoryApi.DTOs;
+using InventoryApi.Services.Interfaces;
 
-namespace TodoApi.Controllers;
+namespace InventoryApi.Controllers;
 
 [Authorize]
 [ApiController]

@@ -1,4 +1,4 @@
-namespace TodoApi.Exceptions;
+namespace InventoryApi.Exceptions;
 
 public class NotFoundException : Exception
 {

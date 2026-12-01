@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace TodoApi.Models;
+namespace InventoryApi.Models;
 
 public class User
 {

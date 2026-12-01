@@ -3,7 +3,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace TodoApi.Migrations
+namespace InventoryApi.Migrations
 {
     /// <inheritdoc />
     public partial class AddGudangRelationship : Migration

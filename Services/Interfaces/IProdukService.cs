@@ -1,7 +1,7 @@
-using TodoApi.DTOs;
-using TodoApi.Models;
+using InventoryApi.DTOs;
+using InventoryApi.Models;
 
-namespace TodoApi.Services.Interfaces;
+namespace InventoryApi.Services.Interfaces;
 
 public interface IProdukService
 {

@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using TodoApi.DTOs;
-using TodoApi.Exceptions;
-using TodoApi.Services.Interfaces;
+using InventoryApi.DTOs;
+using InventoryApi.Exceptions;
+using InventoryApi.Services.Interfaces;
 
-namespace TodoApi.Controllers;
+namespace InventoryApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

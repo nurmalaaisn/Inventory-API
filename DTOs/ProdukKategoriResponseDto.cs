@@ -1,4 +1,4 @@
-namespace TodoApi.DTOs;
+namespace InventoryApi.DTOs;
 
 public class ProdukKategoriResponseDto
 {

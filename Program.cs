@@ -1,15 +1,15 @@
 using Microsoft.EntityFrameworkCore;
-using TodoApi.Data;
-using TodoApi.Services;
-using TodoApi.Middleware;
-using TodoApi.Repositories;
-using TodoApi.Repositories.Interfaces;
-using TodoApi.Services.Interfaces;
+using InventoryApi.Data;
+using InventoryApi.Services;
+using InventoryApi.Middleware;
+using InventoryApi.Repositories;
+using InventoryApi.Repositories.Interfaces;
+using InventoryApi.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
-using TodoApi.Models;
+using InventoryApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 

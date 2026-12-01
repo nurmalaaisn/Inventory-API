@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using TodoApi.Data;
+using InventoryApi.Data;
 
 #nullable disable
 
-namespace TodoApi.Migrations
+namespace InventoryApi.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     [Migration("20261119060637_AddProdukConstraints")]
@@ -24,7 +24,7 @@ namespace TodoApi.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("TodoApi.Models.Produk", b =>
+            modelBuilder.Entity("InventoryApi.Models.Produk", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

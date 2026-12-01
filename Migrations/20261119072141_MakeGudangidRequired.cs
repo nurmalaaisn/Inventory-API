@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace TodoApi.Migrations
+namespace InventoryApi.Migrations
 {
     /// <inheritdoc />
     public partial class MakeGudangidRequired : Migration

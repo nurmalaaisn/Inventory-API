@@ -1,6 +1,6 @@
-using TodoApi.DTOs;
+using InventoryApi.DTOs;
 
-namespace TodoApi.Services.Interfaces;
+namespace InventoryApi.Services.Interfaces;
 
 public interface IAuthService
 {

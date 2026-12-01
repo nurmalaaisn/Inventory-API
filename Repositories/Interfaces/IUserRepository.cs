@@ -1,6 +1,6 @@
-using TodoApi.Models;
+using InventoryApi.Models;
 
-namespace TodoApi.Repositories.Interfaces;
+namespace InventoryApi.Repositories.Interfaces;
 
 public interface IUserRepository
 {

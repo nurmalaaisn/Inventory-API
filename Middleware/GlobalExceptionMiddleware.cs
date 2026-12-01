@@ -1,7 +1,7 @@
 using System.Text.Json;
-using TodoApi.Exceptions;
+using InventoryApi.Exceptions;
 
-namespace TodoApi.Middleware;
+namespace InventoryApi.Middleware;
 
 public class GlobalExceptionMiddleware
 {
