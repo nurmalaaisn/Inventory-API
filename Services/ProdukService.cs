@@ -200,6 +200,37 @@ public class ProdukService : IProdukService
         };
     }
 
+    public async Task<TambahStokResponseDto> TambahStokAsync(
+        int id,
+        TambahStokDto dto)
+    {
+        var produk = await _produkRepository.GetByIdAsync(id);
+
+        if (produk == null)
+            throw new NotFoundException("Produk tidak ditemukan.");
+
+        if(dto.Jumlah <= 0)
+            throw new BadRequestException(
+                "Jumlah barang masuk harus lebih dari 0."
+            );
+
+        var stokSebelum = produk.Stok;
+
+        produk.Stok += dto.Jumlah;
+
+        _produkRepository.Update(produk);
+        await _produkRepository.SaveChangesAsync();
+
+        return new TambahStokResponseDto
+        {
+            Id = produk.Id,
+            NamaProduk = produk.NamaProduk,
+            StokSebelum = stokSebelum,
+            JumlahMasuk = dto.Jumlah,
+            StokSesudah = produk.Stok,
+            Message = "Stok berhasil ditambahkan."
+        };
+    }
 
     public async Task DeleteAsync(int id)
     {

@@ -148,6 +148,17 @@ public class ProdukController : ControllerBase
         return Ok(result);
     }
 
+    [Authorize (Roles = "Admin")]
+    [HttpPatch("{id:int}/tambah-stok")]
+    public async Task<IActionResult> TambahStok(
+        int id,
+        TambahStokDto dto)
+    {
+        var result = await _produkService.TambahStokAsync(id, dto);
+
+        return Ok (result);
+    }
+
     [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}/kategori")]
     public async Task<IActionResult> AssignKategori(
