@@ -10,6 +10,10 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using InventoryApi.Models;
+using InventoryApi.Repositories.POS;
+using InventoryApi.Repositories.POS.Interfaces;
+using InventoryApi.Services.POS;
+using InventoryApi.Services.POS.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +70,9 @@ builder.Services.AddScoped<IKategoriService, KategoriService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+// POS Services
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<ITransactionService, TransactionService>();
 
 builder.Services.AddControllers();
 

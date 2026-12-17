@@ -17,5 +17,8 @@ public class User
     [Required]
     public string PasswordHash { get; set; } = string.Empty;
 
+    //Relasi ke transaksi
     public string Role { get; set; } = "User";
+    public ICollection<Transaction> Transactions { get; set; }
+    = new List<Transaction>();
 }
